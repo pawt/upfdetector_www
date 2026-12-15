@@ -90,9 +90,9 @@ When creating blog posts, use these CSS classes and components:
 
 ## App Store URL
 
-Always use this exact URL (blog's Apple campaign token — `ct=www_blog` — lets App Store Connect show installs attributed to the blog as a whole):
+Replace every `[campaign]` in the template with one unique token for the post, such as `blog_granola`. Use the same token in `data-blog-campaign` on the html element and all App Store links. Keep it under 30 characters.
 ```
-https://apps.apple.com/app/apple-store/id6738797472?pt=126822266&amp;ct=www_blog&amp;mt=8
+https://apps.apple.com/app/apple-store/id6738797472?pt=126822266&amp;ct=[campaign]&amp;mt=8
 ```
 Already baked into `templates/blog-post-template.html` — don't swap it back to the untagged URL.
 

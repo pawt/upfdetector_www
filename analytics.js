@@ -21,3 +21,34 @@ posthog.init('phc_oVsiXN5gzebGieUFwdXE5fw2wsxZpJL5SWa4N5enh34q', {
     api_host: 'https://eu.i.posthog.com',
     person_profiles: 'identified_only'
 });
+
+// Keep article events separate from automatic pageviews and link autocapture.
+(function () {
+    const campaign = document.documentElement.dataset.blogCampaign;
+    if (!campaign) return;
+
+    const article = {
+        blog_campaign: campaign,
+        article_path: new URL(document.querySelector('link[rel="canonical"]').href).pathname
+    };
+    posthog.capture('blog_article_view', article);
+
+    // The navbar is injected after the page loads. Delegate clicks to cover it too.
+    function trackStoreClick(event) {
+        if (event.type === 'auxclick' && event.button !== 1) return;
+        const link = event.target.closest('a[href]');
+        if (!link || link.origin !== 'https://apps.apple.com' ||
+            !link.pathname.endsWith('/id6738797472')) return;
+
+        const placement = link.closest('#mobileMenu') ? 'mobile_nav'
+            : link.classList.contains('nav-download-btn') ? 'desktop_nav'
+            : link.classList.contains('download-btn') ? 'article_button' : 'inline_link';
+        posthog.capture('blog_app_store_click', {
+            ...article,
+            placement,
+            link_campaign: new URL(link.href).searchParams.get('ct')
+        }, { send_instantly: true, transport: 'sendBeacon' });
+    }
+    document.addEventListener('click', trackStoreClick, true);
+    document.addEventListener('auxclick', trackStoreClick, true);
+})();

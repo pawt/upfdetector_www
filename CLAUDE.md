@@ -49,9 +49,9 @@ Every download CTA carries an Apple campaign token (`ct=`) so App Store Connect 
   ```
 - **Blog posts** (all of `blog/*.html`, and the `create-blog-post` template so every future post inherits it):
   ```
-  https://apps.apple.com/app/apple-store/id6738797472?pt=126822266&ct=www_blog&mt=8
+  https://apps.apple.com/app/apple-store/id6738797472?pt=126822266&ct=[campaign]&mt=8
   ```
-- **Navbar** (`components/navbar.html`, desktop button + mobile menu button — appears on every page, so it gets its own token rather than borrowing `www_home`/`www_blog`):
+- **Navbar** (`components/navbar.html`, desktop button + mobile menu button — uses `www_nav` except on individual articles):
   ```
   https://apps.apple.com/app/apple-store/id6738797472?pt=126822266&ct=www_nav&mt=8
   ```
@@ -61,7 +61,7 @@ Every download CTA carries an Apple campaign token (`ct=`) so App Store Connect 
 
 The homepage's JSON-LD `downloadUrl` (structured data for crawlers, not a real click-through) intentionally stays on the plain untagged link: `https://apps.apple.com/app/upf-detector-food-scanner/id6738797472` — don't campaign-tag it, a bot reading schema markup isn't an attributable install.
 
-Need finer-grained tracking (e.g. per blog post instead of one shared `www_blog`)? Generate a new link in App Store Connect → App Analytics → Acquisition → "Generate a Campaign Link" (just type a campaign name, under 30 chars, it fills in the rest) and swap it into that page's `href`. Note: a campaign shows no data in App Store Connect until it has at least 5 installs from distinct Apple Accounts.
+Give each article a unique Apple campaign token under 30 characters such as `blog_granola`. Set `data-blog-campaign` on the html element and use that same token in every App Store link. The component loader applies it to both navigation buttons. The website project tracks `blog_article_view` and `blog_app_store_click` with that token. Keep campaign tokens stable after publication.
 
 ## Contact
 - Email: `hello@upfdetector.com`

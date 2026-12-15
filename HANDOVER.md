@@ -291,8 +291,10 @@ variants, ~70 impressions) are a possible angle for the healthy-foods hub.
   use `.html`. Check the target canonical before linking.
 - Keep titles under 60 measured characters. Do not append
   `- UPF Detector Blog`.
-- Use the App Store campaign tokens `www_home`, `www_blog`, and `www_nav`; do
-  not use an untagged App Store URL.
+- Since Dec 15, 2026 each article uses a unique `blog_*` campaign in its
+  App Store links and HTML `data-blog-campaign` attribute. See CLAUDE.md.
+  [Blog to App Store](https://eu.posthog.com/project/260796/dashboard/1213328)
+  tracks views and clicks. Compare first-time downloads in App Store Connect.
 - The navbar download button uses inline styles because `privacy.html` and
   `terms.html` do not load the blog's Tailwind classes.
 - Inspect images before writing alt text and verify generated image references
