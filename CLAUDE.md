@@ -37,8 +37,8 @@ Static website for **UPF Detector**, a freemium iOS app (App ID: `6738797472`) t
 - **Hero gradient**: `#EEF2FF` to `#E0E7FF`
 - **Font**: Inter with system fallbacks
 - **Rounded corners**: `rounded-xl` on images/cards, `rounded-lg` on smaller elements
-- **Shadows**: `shadow-lg` on images and CTA buttons
-- **Download button**: gradient orange with hover lift effect (`translateY(-1px)`)
+- **Shadows**: `shadow-lg` on images
+- **Download button**: near-black `#1d1c1a`, rust `#a63e0b` on hover, 14px corners, no shadow. The navbar button is rust `#bc410c`
 
 ## App Store Links
 Every download CTA carries an Apple campaign token (`ct=`) so App Store Connect → App Analytics → Acquisition can break out installs by surface. Use the one matching where the link lives — never the bare/untagged URL:

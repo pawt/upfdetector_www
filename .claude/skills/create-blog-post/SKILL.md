@@ -84,7 +84,7 @@ When creating blog posts, use these CSS classes and components:
 - **Content sections**: `.content-section` - auto-spacing and bottom border
 - **Highlighted blocks**: `.gradient-section` - orange gradient background
 - **CTA boxes**: `.cta-box` - styled promotional sections
-- **Download button**: `.download-btn` - gradient orange with hover effect
+- **Download button**: `.download-btn` - near-black `#1d1c1a`, rust `#a63e0b` on hover
 - **H2 headings**: `class="text-2xl font-semibold text-black mt-10 mb-4"`
 - **H3 headings**: `class="text-xl font-semibold text-black mb-2"`
 
