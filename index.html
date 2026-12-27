@@ -28,13 +28,6 @@
     <style>
         body { font-family: Inter, system-ui, sans-serif; color: #201f1d; }
         html { scroll-padding-top: 80px; }
-        nav a[href="/"] { display: flex; align-items: center; gap: 9px; color: #201f1d; }
-        nav a[href="/"]::before {
-            content: "";
-            width: 34px;
-            height: 34px;
-            background: url("/img/upf-icon.webp") center / contain no-repeat;
-        }
         nav .nav-download-btn { background: #bc410c !important; }
         .hero { background: #fff7eb; padding-top: 64px; }
         .split {
@@ -298,7 +291,7 @@
 
     <div data-include="/components/footer.html"></div>
     <script>
-        document.addEventListener('DOMContentLoaded', includeHTML);
+        document.addEventListener('DOMContentLoaded', () => includeHTML());
     </script>
 </body>
 </html>
