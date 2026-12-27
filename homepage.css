@@ -1,0 +1,185 @@
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --ink: #201f1d;
+    --paper: #fff8ed;
+    --rust: #ab3908;
+    --muted: #60594f;
+    --rule: #e2dacf;
+    --apricot: #ffb268;
+    --space: clamp(56px, 7vw, 96px);
+}
+html { scroll-padding-top: 80px; }
+body { margin: 0; color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+main { line-height: 1.6; }
+main :focus-visible { outline: 3px solid #1268c9; outline-offset: 4px; }
+main [hidden] { display: none; }
+.wrap { width: min(1056px, 90%); margin-inline: auto; }
+.section { padding-block: var(--space); }
+.eyebrow {
+    color: var(--rust);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+main h1, main h2, main h3 { font-weight: 720; text-wrap: balance; }
+main h1, main h2 { line-height: 1.06; letter-spacing: -.05em; }
+main h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); }
+main h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.22; letter-spacing: -.032em; }
+.eyebrow + h2 { margin-top: 12px; }
+main em { color: var(--rust); font: italic 1.15em/.98 "Instrument Serif", Georgia, serif; letter-spacing: -.025em; }
+main .text-link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+    font-size: .96rem;
+    color: var(--rust);
+    min-height: 44px;
+}
+.text-link span, .guides h3 span { font-size: 1.15em; color: var(--rust); }
+.text-link:hover, .guides a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.hero, .reviews { background: var(--paper); }
+.hero { padding-top: 64px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); align-items: center; gap: 5%; }
+.hero .split { padding-block: clamp(40px, 5vw, 72px); }
+.hero h1 { margin: 20px 0 24px; font-size: clamp(3rem, 6.35vw, 5.1rem); }
+.hero em { display: block; font-size: 1.05em; }
+.intro, .lede { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.17rem); }
+.intro { max-width: 29rem; }
+.lede { margin-top: 18px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0 20px; }
+main .download-btn, #contact button {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 21px;
+    color: white;
+    background: var(--ink);
+    font-weight: 600;
+    border-radius: 14px;
+}
+main .download-btn:hover, #contact button:hover { background: var(--rust); }
+.rating, .facts, .note, .quotes figcaption { color: var(--muted); font-size: .9rem; }
+.rating span { color: var(--rust); }
+.facts { margin-top: 4px; }
+.scan { width: 100%; max-width: 400px; height: auto; justify-self: center; border-radius: 28px; }
+
+/* Product examples and reading guides share the same photo grid. */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: 36px; }
+.three img { width: 100%; aspect-ratio: 1.55; object-fit: cover; border-radius: 19px; margin-bottom: 20px; }
+.example .eyebrow { margin-bottom: 8px; }
+.example h3 { min-height: 2.44em; }
+.choices { display: flex; gap: 8px; margin-top: 20px; }
+.choices button {
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid #aaa092;
+    border-radius: 24px;
+    font-size: .91rem;
+    font-weight: 600;
+}
+.choices button:hover { background: var(--paper); border-color: var(--rust); }
+.choices button[aria-pressed="true"] { background: var(--ink); color: white; }
+.answer { margin-top: 20px; color: var(--muted); }
+.verdict { color: #a43126; margin-bottom: 8px; }
+[data-nova="3"] .verdict { color: #885006; }
+#examples .note { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 18px; }
+
+/* Radio selection keeps the walkthrough usable with touch, arrow keys and no script. */
+.demo, .closing { background: #19191b; color: white; }
+.demo .eyebrow, .demo em, .closing em { color: var(--apricot); }
+.demo .wrap { position: relative; min-height: 620px; display: flex; flex-direction: column; justify-content: center; }
+.demo h2 { max-width: 54%; }
+.walkthrough { width: 52%; margin: 32px 0 0; padding: 0; border: 0; min-inline-size: 0; }
+.walkthrough label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-block: 18px;
+    border-top: 1px solid #514f4c;
+    font-weight: 600;
+    font-size: clamp(1.08rem, 2vw, 1.45rem);
+    letter-spacing: -.03em;
+    color: #cbc9c4;
+    cursor: pointer;
+}
+.walkthrough label span { font-size: .85rem; letter-spacing: .05em; }
+.walkthrough label:hover, .walkthrough input:checked + label { color: var(--apricot); }
+.walkthrough input:focus-visible + label { outline: 2px solid white; outline-offset: 3px; }
+.walkthrough figure { display: none; }
+.walkthrough input:checked + label + figure { display: block; }
+.walkthrough figcaption { color: #efede9; padding: 0 8px 24px 39px; max-width: 32rem; }
+.walkthrough img {
+    width: min(39%, 370px);
+    height: auto;
+    border-radius: 26px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 2%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .walkthrough figure, .answer { animation: reveal .24s ease-out; }
+    @keyframes reveal { from { opacity: .35; } to { opacity: 1; } }
+}
+
+.quotes { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; margin: 42px 0 20px; }
+.quotes figure { border-left: 3px solid var(--apricot); padding-left: 24px; }
+.quotes blockquote { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.42; letter-spacing: -.026em; }
+.quotes figcaption { margin-top: 18px; }
+.section-title { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.support { display: grid; grid-template-columns: 1.22fr 1fr; align-items: start; gap: 8%; padding-block: var(--space); border-top: 1px solid var(--rule); }
+.support h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 24px; }
+.support details { border-top: 1px solid var(--rule); }
+.support summary { padding: 18px 0; cursor: pointer; font-weight: 600; }
+.support details p { padding-bottom: 22px; color: var(--muted); }
+#contact label { display: block; font-weight: 600; font-size: .92rem; }
+#contact input, #contact textarea { width: 100%; padding: 10px 12px; border: 1px solid #aaa092; border-radius: 10px; margin: 6px 0 14px; }
+#contact button { padding: 11px 20px; margin-bottom: 10px; }
+.closing .copy { padding-block: 56px; }
+.closing .download-btn { background: white; color: var(--ink); margin-top: 24px; }
+.closing .download-btn:hover { background: var(--apricot); }
+.closing .scan { max-width: 280px; align-self: end; border-radius: 0; }
+body footer { margin-top: 0; }
+
+@media (max-width: 950px) {
+    .choices { flex-wrap: wrap; gap: 5px; }
+    .choices button { font-size: .84rem; padding: 7px 9px; }
+    .example h3 { min-height: 3.66em; }
+}
+@media (max-width: 780px) {
+    .wrap { max-width: 540px; }
+    .split, .three, .quotes, .support { grid-template-columns: 1fr; gap: 36px; }
+    .hero .split { padding-block: 36px; }
+    .split { text-align: center; gap: 26px; }
+    .hero h1 { font-size: clamp(2.65rem, 11vw, 4.25rem); margin: 16px 0; }
+    .hero .eyebrow { font-size: .68rem; letter-spacing: .075em; }
+    .intro { margin-inline: auto; }
+    .actions { justify-content: center; margin: 20px 0 10px; gap: 2px 18px; }
+    .download-btn { font-size: .94rem; }
+    .rating, .facts { font-size: .81rem; }
+    .scan { max-width: 330px; }
+    .three { margin-top: 26px; }
+    .three img { aspect-ratio: 1.9; margin-bottom: 14px; }
+    .example h3 { min-height: 0; }
+    .choices { gap: 10px; margin-top: 14px; }
+    .choices button { font-size: .93rem; padding-inline: 16px; }
+    .demo .wrap { min-height: 0; }
+    .demo h2, .walkthrough { width: 100%; max-width: none; }
+    .walkthrough { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+    .walkthrough label { grid-row: 1; display: block; padding: 12px 6px; font-size: .9rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+    .walkthrough label span { display: none; }
+    .walkthrough input:checked + label { border-color: var(--apricot); }
+    .walkthrough figure { grid-row: 2; grid-column: 1 / -1; }
+    .walkthrough figcaption { padding: 14px 0 22px; }
+    .walkthrough img { position: static; transform: none; width: min(100%, 300px); margin-inline: auto; }
+    .closing .copy { padding: 42px 0 0; }
+}
